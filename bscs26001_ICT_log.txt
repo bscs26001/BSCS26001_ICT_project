@@ -1,0 +1,87 @@
+[Lab 13]
+
+Task
+• What I did: the steps, in your own words
+• Settings or values used: for example chunk size, index name, model (never write
+your API keys)
+• Problems and fixes: any errors you hit and how you solved them
+• Result: what worked at the end
+
+Task 1: Create your GitHub repository
+What I did: Opened my GitHub account and created a new repository for the lab project, including a README.
+Settings or values used: "Create a README" was enabled.
+Problems and fixes: No problems.
+Result: The repository was created successfully.
+
+Task 2: Create a text file for your API keys
+What I did: Created a text file "api_keys.txt" to store the various API keys to be used.
+Settings or values used: {SITE_API_KEY_LABEL} = {API_KEY}
+Problems and fixes: No problems.
+Result: The text file was created successfully.
+
+Task 3: Create a Groq account and get an API key
+What I did: Went on console.groq.com and made an account using my google account, created an API key for running the model that will generate our chatbot's answers and
+	pasted it into "api_keys.txt".
+Settings or values used: GROQ_API_KEY = {api_key}
+Problems and fixes: Had to copy paste the API key immediately as they could only be shown once, so the action was carried out vigilantly.
+Result: Groq API key was successfully obtained.
+
+Task 4: Create a Pinecone account and get an API key
+What I did: Went on app.pinecone.io and made an account using my google account, chose the free plan, created an API key for the vector database that will store our 		PDF chunks, and pasted it into "api_keys.txt".
+Settings or values used: PINECONE_API_KEY = {api_key}
+Problems and fixes: Had to copy paste the API key immediately as they could only be shown once, so the action was carried out vigilantly.
+Result: Pinecone API key was successfully obtained.
+
+Task 5: Create a Cloudflare account and get your Account ID and API token
+What I did: Went on console.groq.com and made an account using my google account, created an API token for the embedding model that will turn our PDF chunks and 		questions into vectors, as well as the cloudflare account ID, and pasted them into "api_keys.txt". Also selected a specific model out of the available catalog 		under "Text Embeddings", according to vector size requirements (1024).
+Settings or values used: CLOUDFLARE_API_TOKEN = apitokenn | CLOUDFLARE_ACCOUNT_ID = accountid | MODEL_ID = @cf/baai/bge-large-en-v1.5
+Problems and fixes: Had to copy paste the API token immediately as they could only be shown once, so the action was carried out vigilantly.
+Result: Cloudflare API token and Account ID were successfully obtained, and a suitable model was selected for use.
+
+Task 6: Open the notebook and set up the connections
+What I did: Went to colab.research.google.com, loaded the provided notebook and replaced all placeholders in the code with the specified items.
+Settings or values used: "YOUR_CLOUDFLARE_ACCOUNT_ID" = CLOUDFLARE_ACCOUNT_ID | "YOUR_CLOUDFLARE_API_TOKEN" = CLOUDFLARE_API_TOKEN | "pinecone api key 	here" = PINECONE_API_KEY | (create_index(name="bscs26001-chunk500") | "GROQ api key here" = GROQ_API_KEY 
+Problems and fixes: Having to retrieve an API key and other info from each individual site was time-consuming, so all the relevant information was noted on a single 		text file "api_keys.txt".
+Result: All the specified information was successfully filled into their respective slots in the code on the notebook.
+
+Task 7: Pass the PDF and create the embeddings
+What I did: Uploaded the provided PDF, extracted its text, split it into chunks and uploaded the chunks to Pinecone.
+Settings or values used: chunk_size=500, chunk_overlap=50, index = bscs26001-chunk500
+Problems and fixes: Got an error about the index name due to accidentally using capital letters. Changed to lowercase.
+Result: 1253 text chunks and embeddings created and stored successfully, and the index bscs26001-chunk500 is created on the pinecone website.
+
+Task 8: Write your own system prompt
+What I did: Used the four ingredients of a good prompt to outline the system prompt that will instruct the AI chatbot on how to behave.
+Settings or values used: System prompt -> "You are a study assistant and your job is to answer the questions you receive from students. You will be provided a PDF of a 	textbook and you must answer only from that textbook as your only source and nothing else. Also give references of the chapter number, subtopic number, 		page number and line/figure number for the information from the PDF that you output. If the answer is not in the PDF, let your user know through short and 	sweet messages such as 'Sorry, I am not able to answer that question.', but do not try to search and consult any other source. Keep your tone friendly, avoid 	using complex language, and keep your outputs as concise as possible, limiting your explanations to two short paragraphs at most."
+Problems and fixes: Had to compare the above outlined prompt with the four ingredients to see if it satisfied all conditions. Searched up the four ingredients and 	assessed accoridngly.
+Result: The Section 4 cell runs and executes successfully.
+
+Task 9: Create three indexes with different chunk settings
+What I did: Changed the settings of chunk_size, chunk_overlap and index to create two more indexes according to the given settings.
+Settings or values used: (Setup A) chunk_size=200, chunk_overlap=20, index = bscs26001-chunk200 | (Setup B) (Same as in Task 7) | (Setup C) chunk_size=1000, 	chunk_overlap=100, index = bscs26001-chunk1000
+Problems and fixes: The Cloudflare API Token kept on running out of neurons which prevented the code cell containing it from being run. Had to make and use multiple 		different accounts and implement their IDs and new API keys into the code and api_keys text file so that it could keep running.
+Result: The indexes bscs26001-chunk200 and bscs26001-chunk1000 were created successfully.
+
+Task 10: Test all three indexes with the same question
+What I did: Tested the model in all three setups with the same question, created a report document and then noted their outputs in a report and assessed the 	comparisons between the outputs of the different setups and summarised them in the report document.
+Settings or values used: Three different setups as described above, arranged in a table with columns 'Setup' 'Chunk size/overlap' 'Number of chunks' 'Question asked' 	'Chatbot Answer' | Question asked: "What is deep learning and why is it useful?"
+Problems and fixes: The Cloudflare API Token kept on running out of neurons which prevented the code cell containing it from being run. Had to make and use multiple 		different accounts and implement their IDs and new API keys into the code and api_keys text file so that it could keep running.
+Result: Successfully noted each model setup's chunk size and output answer and wrote an assessment of the differences in output between the three.
+
+Task 11: Clean your notebook before sharing
+What I did: Replaced API keys and other sensitive information with placeholder values.
+Settings or values used: "YOUR_PINECONE_API_KEY" | "YOUR_GROQ_API_KEY" | "YOUR_CLOUDFLARE_API_TOKEN" | "YOUR_CLOUDFLARE_ACCOUNT_ID"
+Problems and fixes: If any API key was left exposed on the notebook before being posted, it would cause problems. So to make sure there weren't any left, the notebook 	was double-checked.
+Result: All senstive information was successfully cleaned from the notebook and it has therefore become safe to publish on GitHub.
+
+
+
+
+
+
+
+
+
+
+
+
