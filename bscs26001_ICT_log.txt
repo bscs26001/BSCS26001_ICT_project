@@ -74,7 +74,17 @@ Settings or values used: "YOUR_PINECONE_API_KEY" | "YOUR_GROQ_API_KEY" | "YOUR_C
 Problems and fixes: If any API key was left exposed on the notebook before being posted, it would cause problems. So to make sure there weren't any left, the notebook 	was double-checked.
 Result: All senstive information was successfully cleaned from the notebook and it has therefore become safe to publish on GitHub.
 
+Task 12: Keep a log file
+What I did: Made a log file to log all the lab tasks done.
+Settings or values used: bscs26001_ICT_log.txt
+Problems and fixes: The log wasnt kept up to date with task progression so it was made altogether.
+Result: A complete log file of the lab tasks was made successfully.
 
+Task 13: Push your work to GitHub
+What I did: Uploaded the three files on the GitHub repository made in Task 1
+Settings or Values used: Add Files
+Problems and fixes: It had to be made sure that no API keys or other sensitive information was left on the files to be uploaded, nor was the API_keys file uploaded..
+Result: Files were uploaded on the repo successfully and are accessible.
 
 
 
