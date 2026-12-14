@@ -304,7 +304,12 @@ Settings or values used: bscs26001_ICT_log.txt
 Problems and fixes: No Problems.
 Result: Log created successfully and specified lab requirements submitted successfully.
 
-
+Prompts used: 
+- the frontend of this program must look clean, with a consistent but attractive theme and a touched up appearence with features 	like liquid glass display. The HTML, CSS and JavaScript should all three be in separate files. No file, nothing at all from the backend should be changed.
+- here are the instructions to be followed: "Antigravity may only create or change files inside the public folder. Do not let it touch main.py, 	requirements.txt, .env, .gitignore, or anything else. Your backend already works, so changing it can break it."
+- the changes still cant be seen when the app is opnened
+- Change the heading from 'PDF Chatbot' to 'Deep Learning study assistant' and make sure no information on the frontend 	leaks such information from the backend such as the use of a PDF.
+- pycache folder contents shouldnt have been changed 
 
 
 
