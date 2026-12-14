@@ -2,72 +2,100 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PDF Chatbot</title>
-  <style>
-    body { font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; padding: 0 10px; }
-    #chat { border: 1px solid #ccc; height: 400px; overflow-y: auto; padding: 10px; margin-bottom: 10px; }
-    .msg { margin: 8px 0; padding: 8px 10px; border-radius: 6px; white-space: pre-wrap; }
-    .user { background: #d9ecff; text-align: right; }
-    .bot { background: #f0f0f0; }
-    #row { display: flex; gap: 8px; }
-    #input { flex: 1; padding: 8px; }
-    button { padding: 8px 16px; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deep Learning Study Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <h2>PDF Chatbot</h2>
-  <div id="chat"></div>
-  <div id="row">
-    <input id="input" placeholder="Ask a question about the PDF...">
-    <button id="send">Send</button>
+  <div class="ambient-scene" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-grid"></div>
   </div>
 
-  <script>
-    const chat = document.getElementById("chat");
-    const input = document.getElementById("input");
-    const button = document.getElementById("send");
+  <div class="app-frame">
+    <main class="glass-shell" id="glass-shell">
+      <header class="glass-header">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+              <path d="M9 7h6"></path>
+              <path d="M9 11h4"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>Deep Learning Study Assistant</h1>
+            <p class="brand-subtitle">Deep Learning Q&amp;A</p>
+          </div>
+        </div>
 
-    // One id per page load = one chat. Refreshing the page starts a new chat.
-    const sessionId = crypto.randomUUID();
+        <div class="header-actions">
+          <div class="status-pill" id="status-pill" aria-live="polite">
+            <span class="status-dot" id="status-dot"></span>
+            <span id="status-text">Ready</span>
+          </div>
+          <button type="button" class="glass-btn" id="new-chat-btn" title="Start a new conversation">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14"></path>
+              <path d="M5 12h14"></path>
+            </svg>
+            <span>New Chat</span>
+          </button>
+        </div>
+      </header>
 
-    function addMessage(text, who) {
-      const div = document.createElement("div");
-      div.className = "msg " + who;
-      div.textContent = text;
-      chat.appendChild(div);
-      chat.scrollTop = chat.scrollHeight;
-      return div;
-    }
+      <section class="chat-viewport" id="chat-viewport">
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.9 4.5L18.5 9l-4.6 1.5L12 15l-1.9-4.5L5.5 9l4.6-1.5L12 3z"></path>
+              <path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"></path>
+            </svg>
+          </div>
+          <h2>Ask anything about Deep Learning</h2>
+          <p>Get clear, concise explanations on deep learning concepts, architectures, and applications.</p>
+          <div class="prompt-chips" role="group" aria-label="Suggested questions">
+            <button type="button" class="prompt-chip" data-prompt="What is deep learning and why is it useful?">
+              What is deep learning and why is it useful?
+            </button>
+            <button type="button" class="prompt-chip" data-prompt="How do neural networks learn from data?">
+              How do neural networks learn from data?
+            </button>
+            <button type="button" class="prompt-chip" data-prompt="Explain neural networks in simple terms.">
+              Explain neural networks in simple terms
+            </button>
+          </div>
+        </div>
 
-    async function send() {
-      const message = input.value.trim();
-      if (!message) return;
+        <div class="chat-log" id="chat" role="log" aria-live="polite" aria-label="Chat messages"></div>
+      </section>
 
-      addMessage(message, "user");
-      input.value = "";
-      button.disabled = true;
-      const reply = addMessage("Thinking...", "bot");
-
-      try {
-        const response = await fetch("/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: message, session_id: sessionId })
-        });
-        if (!response.ok) throw new Error("Server error " + response.status);
-        const data = await response.json();
-        reply.textContent = data.answer;
-      } catch (error) {
-        reply.textContent = "Error: " + error.message;
-      }
-
-      button.disabled = false;
-      input.focus();
-    }
-
-    button.addEventListener("click", send);
-    input.addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });
-  </script>
+      <footer class="composer-wrap">
+        <form class="composer-glass" id="chat-form">
+          <textarea
+            id="input"
+            rows="1"
+            maxlength="2000"
+            placeholder="Ask a question about deep learning..."
+            aria-label="Ask a question"
+          ></textarea>
+          <button type="submit" id="send" class="send-btn" aria-label="Send message" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 2L11 13"></path>
+              <path d="M22 2L15 22l-4-9-9-4 20-7z"></path>
+            </svg>
+          </button>
+        </form>
+        <div class="composer-hint">
+          <span>Press <kbd>Enter</kbd> to send</span>
+          <span class="hint-sep" aria-hidden="true">·</span>
+          <span><kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line</span>
+        </div>
+      </footer>
+    </main>
+  </div>
 </body>
 </html>
