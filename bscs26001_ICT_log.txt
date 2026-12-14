@@ -199,11 +199,110 @@ Problems and fixes: No problems
 Result: Log and report were updated with today's lab tasks successfully.
 
 Task 13: Push to GitHub
-What I did:
-Settings or values used:
-Problems and fixes:
-Result:
+What I did: Committed this lab's work to the GitHub repo.
+Settings or values used: git add .
+	git commit -m “Uploading Lab 14”
+	git push origin main
+Problems and fixes: git status refused to run unless git config --global --add safe.directory 'D:/ICT Project/BSCS26001_ICT_project' was ran beforehand.
+Result: The work was pushed into the repo successfully.
 
+
+
+[Lab 15]
+Part A: Design the frontend with Antigravity
+
+Task 1: Open your project
+What I did: Opened the project folder in VSCode alongside the AntiGravity extension.
+Settings or values used: D:\ICT Project\BSCS26001 ICT Project
+Problems and fixes: No Problems.
+Result: Project opened in VSCode successfully.
+
+Task 2: Write your prompt
+What I did: Wrote a prompt to AntiGravity to make the frontend of the chatbot app have a clean and enhanced appearence.
+Settings or values used: First prompt = "the frontend of this program must look clean, with a consistent but attractive theme and a touched up appearence with features 	like liquid glass display. The HTML, CSS and JavaScript should all three be in separate files. No file, nothing at all from the backend should be changed." 		Second Prompt = " here are the instructions to be followed: "Antigravity may only create or change files inside the public folder. Do not let it touch main.py, 	requirements.txt, .env, .gitignore, or anything else. Your backend already works, so changing it can break it." "
+Problems and fixes: The HTML, CSS and JavaScript couldn't be applied onto the main program as three separate files due to the constraints of not making any changes to 		the backend, so the following second prompt allowed it to make as little changes to the backend as were needed: "then make as minimal changes to the 	backend 	as can 	facilitate the application of the HTML, CSS and JS as three separate files". But the changes still couldn't be seen, so another third prompt 	was 		sent = "the changes still cant be seen when the app is opnened" and it suggested doing a hard refresh (ctrl + shift + R) which helped solve the 		problem. 
+Result: The clean and touched up look was successfully applied to the frontend, and it had a blue-ish color scheme with interactive icons and liquid glass display.
+
+Task 3: Review before you accept
+What I did: Looked through the project folder contents and the terminal outputs to see the actions that the agent carried out.
+Settings or values used: index.html is marked as "M" (Modified) whereas styles.css and app.js are marked as "U" (Untracked).
+Problems and fixes: Because the actions that the agents asks permission for are technical, they need to be reviewed carefully.
+Result: No CSS or JavaScript was found in index.html, and no files outside of the public folder were edited.
+
+Task 4: Improve it
+What I did: Reviewed the frontend's look and asked the agent to make changes, and make at least three edits on my own too.
+Settings or values used: The heading of the chatbot still displayed "PDF Chatbot" so to change it to a suitable heading like "Deep Learning study assistant" the 	following fourth prompt was given = "Change the heading from 'PDF Chatbot' to 'Deep Learning study assistant' and make sure no information on the frontend 	leaks such information from the backend such as the use of a PDF." First change on my own was editing the character capitalization in the <title> tag on line 6 	of index.html. Second change was another character capitalization edit in the <h1> tag on line 30 of index.html. Third change was in line 458 of styles.css 	where the padding of .msg-bubble was changed from "13px 16px" to "23px 16px".
+Problems and fixes: Because tampering with unknown scripts could be potentially harmful to the program, only the code that we were sufficiently familiar with, had to 	be edited ourselves.
+Result: All the above changes were applied successfully.
+
+
+Part B: Test locally
+What I did: Opened the app and tested its features
+Settings or values used: Asked it the question : "What is deep learning and why is it useful?"
+Problems and fixes: No Problems. The app worked well.
+Result: The app showed the applied design, colours and fonts, and gave answers to its questions.
+
+Part C: Push to GitHub
+What I did: Checked the folder's files and readied them for pushing onto Github.
+Settings or values used: git status, (for checking folder status). Then  git add public , git commit -m "Lab 15: frontend design" , git push (for pushing the changes).
+Problems and fixes: There were changes that had been made to a file in the pycache folder which is outside the Public folder, so the following fifth prompt was sent 	which prompted the agent to undo those changes: "pycache folder contents shouldnt have been changed".
+Result: The three frontend files were pushed to the GitHub repo as a single "public" folder successfully.
+
+Part D: Deploy on Vercel
+Task 5: Create your Vercel account
+What I did: Went to Vercel.com and made my Vercel account.
+Settings or values used: "Continue with GitHub", free hobby plan
+Problems and fixes: No Problems.
+Result: Vercel account created successfully.
+
+Task 6: Import your repo
+What I did: Navigated the dashboard to find the option from where I can deploy the project
+Settings or values used: "Create New" in the top right of dashboard -> "Project"
+Problems and fixes: Vercel needed installation into my connected GitHub account to access my repos which it was eventually done and solved.
+Result: Repositories were presented as options for deploying.
+
+Task 7: Configure the project
+What I did: Edited the settings of the project before deployment, but made sure to keep majority of the options the base same.
+Settings or values used: Name = bscs-26001-ict-project | Root Directory = ./ | Application Preset = FastAPI
+Problems and fixes: No Problems.
+Result: Project configuration kept the same.
+
+Task 8: Add your keys
+What I did: Added the API keys in Environment Variables
+Settings or values used: 
+	GROQ_API_KEY
+	your Groq key
+	PINECONE_API_KEY
+	your Pinecone key
+	INDEX_NAME
+	your index name
+	CLOUDFLARE_ACCOUNT_ID
+	your Cloudflare account ID
+	CLOUDFLARE_API_TOKEN
+	your Cloudflare token
+
+Problems and fixes: API keys need to be kept private so before sharing them , their privacy had to be assured, which was maintained by Vercel hiding what is typed into 	them.
+Result: All the specified keys were copied successfully.
+
+
+Task 9: Deploy
+What I did: Deployed the finalised app
+Settings or values used: https://bscs-26001-ict-project.vercel.app/
+Problems and fixes: Before deployment, account verification was required which was carried out through a code sent to the email address of the Vercel account.
+Result: Deployed successfully.
+
+Task 10: Test your live site
+What I did: Asked the deployed app the same question from Part B, as well as a follow-up question.
+Settings or values used: "What is deep learning and why is it useful?" Follow-up question: "and how is it learnable?"
+Problems and fixes: No problems.
+Result: Deployed app is functioning well.
+
+
+Part E: Submit
+What I did: Made a log entry for this lab alongside the previous two labs.
+Settings or values used: bscs26001_ICT_log.txt
+Problems and fixes: No Problems.
+Result: Log created successfully and specified lab requirements submitted successfully.
 
 
 
